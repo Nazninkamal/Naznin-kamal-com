@@ -1,3 +1,0 @@
-CREATE POLICY "Admins upload case study screenshots" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'case-study-screenshots' AND public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins update case study screenshots" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'case-study-screenshots' AND public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins delete case study screenshots" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'case-study-screenshots' AND public.has_role(auth.uid(), 'admin'));
