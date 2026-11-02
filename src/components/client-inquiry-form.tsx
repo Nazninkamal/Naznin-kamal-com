@@ -1,3 +1,4 @@
+import { trackEvent } from "@/lib/analytics";
 import { useState, type FormEvent } from "react";
 import { CalendarCheck, CheckCircle2, Loader2, Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
