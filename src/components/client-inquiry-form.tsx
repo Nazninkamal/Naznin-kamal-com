@@ -86,6 +86,8 @@ export function ClientInquiryForm({
       // Email notification is best-effort; the inquiry is already stored.
     }
 
+    // Only the chosen service category is sent — no personal details.
+    trackEvent("generate_lead", { form: "client_inquiry", service: form.service, wants_meeting: form.wantsMeeting });
     setStatus("sent");
   }
 
