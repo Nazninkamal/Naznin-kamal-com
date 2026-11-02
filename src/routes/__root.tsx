@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "7QjhnqCnAUmlM-IPZSL3cZ6JS1Qw07pQ1rvF_S2qA5w" },
       { title: "Naznin Kamal — WordPress & Shopify Developer" },
       {
         name: "description",
