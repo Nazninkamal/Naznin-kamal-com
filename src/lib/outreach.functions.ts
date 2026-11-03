@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { emailFromAddress, isEmailConfigured, sendEmail } from "@/lib/email";
 
 function esc(v: string) {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -27,9 +28,8 @@ export const sendOutreach = createServerFn({ method: "POST" })
     const { data: isAdmin } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
     if (!isAdmin) throw new Error("Forbidden");
 
-    const apiKey = process.env["RESEND_API_KEY"];
-    if (!apiKey) throw new Error("Email sending is not configured.");
-    const from = process.env["RESEND_FROM_EMAIL"] || "Naznin Kamal <inquiries@nazninkamal.com>";
+    if (!isEmailConfigured()) throw new Error("Email sending is not configured.");
+    const from = emailFromAddress();
     const site = process.env["SITE_URL"] || "https://www.nazninkamal.com";
 
     const { data: contacts, error } = await supabase
@@ -53,10 +53,10 @@ export const sendOutreach = createServerFn({ method: "POST" })
         <div style="white-space:pre-wrap">${esc(body)}</div>
         <p style="color:#888;font-size:12px;margin-top:28px">Don't want these emails? <a href="${unsub}" style="color:#888">Unsubscribe</a>.</p>
       </div>`;
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
+      let ok = false;
+      let errText: string | null = null;
+      try {
+        await sendEmail({
           from,
           to: [c.email],
           reply_to: "najninkamalrimi@gmail.com",
@@ -64,10 +64,11 @@ export const sendOutreach = createServerFn({ method: "POST" })
           html,
           text: `${body}\n\nUnsubscribe: ${unsub}`,
           headers: { "List-Unsubscribe": `<${unsub}>` },
-        }),
-      });
-      const ok = res.ok;
-      const errText = ok ? null : `[${res.status}] ${(await res.text()).slice(0, 300)}`;
+        });
+        ok = true;
+      } catch (err) {
+        errText = String(err).slice(0, 300);
+      }
       if (ok) sent++;
       else failed++;
       await supabase.from("outreach_sends").insert({ contact_id: c.id, subject, status: ok ? "sent" : "failed", error: errText });

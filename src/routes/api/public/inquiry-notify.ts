@@ -1,4 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  emailFromAddress,
+  isEmailConfigured,
+  sendEmail,
+} from "@/lib/email";
 
 const NOTIFY_EMAIL = "najninkamalrimi@gmail.com";
 
@@ -42,9 +47,8 @@ export const Route = createFileRoute("/api/public/inquiry-notify")({
           return Response.json({ error: "Invalid input" }, { status: 400 });
         }
 
-        const apiKey = process.env["RESEND_API_KEY"];
-        if (!apiKey) {
-          console.error("RESEND_API_KEY is not configured");
+        if (!isEmailConfigured()) {
+          console.error("Email credentials are not configured");
           return Response.json({ sent: false, reason: "email_not_configured" });
         }
 
@@ -101,31 +105,23 @@ export const Route = createFileRoute("/api/public/inquiry-notify")({
             <p style="color:#888;font-size:12px;margin-top:20px">Sent from the inquiry form on your portfolio. Hitting Reply also goes straight to the client.</p>
           </div>`;
 
-        const from =
-          process.env["RESEND_FROM_EMAIL"] ||
-          "Naznin Kamal <inquiries@nazninkamal.com>";
+        const from = emailFromAddress();
 
-        const res = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`,
-          },
-          body: JSON.stringify({
+        try {
+          await sendEmail({
             from,
             to: [NOTIFY_EMAIL],
             reply_to: email,
             subject: `New inquiry from ${name} (${email}) — ${service || "Project"}`,
             html,
             text,
-          }),
-        });
-
-        if (!res.ok) {
-          const errorBody = await res.text();
-          console.error(`Resend request failed [${res.status}]: ${errorBody}`);
+          });
+        } catch (err) {
           return Response.json(
-            { error: `Email provider failed [${res.status}]` },
+            {
+              error:
+                err instanceof Error ? err.message : "Email provider failed",
+            },
             { status: 502 },
           );
         }
@@ -166,28 +162,22 @@ export const Route = createFileRoute("/api/public/inquiry-notify")({
             <p style="font-size:14px;margin-top:18px">— Naznin Kamal<br/><a href="https://www.nazninkamal.com" style="color:#0a7d55">nazninkamal.com</a></p>
           </div>`;
 
-        const confirmRes = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`,
-          },
-          body: JSON.stringify({
+        let confirmed = false;
+        try {
+          await sendEmail({
             from,
             to: [email],
             reply_to: NOTIFY_EMAIL,
             subject: "We received your inquiry — Naznin Kamal",
             html: confirmHtml,
             text: confirmText,
-          }),
-        });
-        if (!confirmRes.ok) {
-          console.error(
-            `Client confirmation failed [${confirmRes.status}]: ${await confirmRes.text()}`,
-          );
+          });
+          confirmed = true;
+        } catch (err) {
+          console.error(`Client confirmation failed: ${String(err)}`);
         }
 
-        return Response.json({ sent: true, confirmed: confirmRes.ok });
+        return Response.json({ sent: true, confirmed });
       },
     },
   },
