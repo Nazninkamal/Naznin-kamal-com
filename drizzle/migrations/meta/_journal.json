@@ -8,6 +8,13 @@
       "when": 1793641767739,
       "tag": "0000_import_site_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793728710742,
+      "tag": "0001_migration",
+      "breakpoints": true
     }
   ]
 }
