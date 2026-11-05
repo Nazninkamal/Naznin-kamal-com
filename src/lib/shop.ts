@@ -9,6 +9,12 @@ export type ShopProduct = {
   status: "Available" | "Coming soon";
   // When set, "Buy now" opens this checkout link instead of a prepared email.
   paymentUrl?: string;
+  previewImage?: string;
+  demoUrl?: string;
+  requirements?: string;
+  license?: string;
+  support?: string;
+  delivery?: string;
 };
 
 export type AffiliatePick = {
@@ -76,6 +82,12 @@ export const shopProducts: ShopProduct[] = [
     ],
     price: "$49",
     status: "Available",
+    previewImage: "",
+    demoUrl: "",
+    requirements: "",
+    license: "",
+    support: "",
+    delivery: "",
     paymentUrl: "https://www.tabedge.com/pay/JU7jE4Ao1EwTxaoUhPDY",
   },
   {
@@ -93,6 +105,12 @@ export const shopProducts: ShopProduct[] = [
     ],
     price: "$29",
     status: "Available",
+    previewImage: "",
+    demoUrl: "",
+    requirements: "",
+    license: "",
+    support: "",
+    delivery: "",
   },
   {
     slug: "woocommerce-quick-view",
@@ -109,6 +127,12 @@ export const shopProducts: ShopProduct[] = [
     ],
     price: "$29",
     status: "Available",
+    previewImage: "",
+    demoUrl: "",
+    requirements: "",
+    license: "",
+    support: "",
+    delivery: "",
     paymentUrl: "https://www.tabedge.com/pay/kGH03sq1yGnjqKx28aFc",
   },
   {
@@ -126,6 +150,12 @@ export const shopProducts: ShopProduct[] = [
     ],
     price: "$39",
     status: "Available",
+    previewImage: "",
+    demoUrl: "",
+    requirements: "",
+    license: "",
+    support: "",
+    delivery: "",
     paymentUrl: "https://www.tabedge.com/pay/c8lWwKY7Fdg6xaKg8HOO",
   },
 ];
@@ -225,3 +255,21 @@ export const affiliatePicks: AffiliatePick[] = [
     url: "https://www.siteground.com/",
   },
 ];
+
+/** Extend legacy editable entries without replacing any existing values. */
+export function withShopProductFields<T extends object>(product: T) {
+  return { previewImage: "", demoUrl: "", requirements: "", license: "", support: "", delivery: "", ...product };
+}
+
+export function filterShopProducts(products: ShopProduct[], category: string, query: string) {
+  const search = query.trim().toLowerCase();
+  return products.filter((product) =>
+    (category === "All products" || product.category === category) &&
+    `${product.name} ${product.tagline} ${product.category}`.toLowerCase().includes(search),
+  );
+}
+
+export function productPurchase(product: ShopProduct) {
+  const checkout = product.status === "Available" && Boolean(product.paymentUrl);
+  return { href: checkout ? product.paymentUrl : requestMailto(product.name, product.price), checkout };
+}

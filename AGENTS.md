@@ -19,3 +19,5 @@
 - Serve the brand mark and favicons from `public/` (same-origin files), not CDN asset pointers or an `onError` fallback: a server-rendered `<img>` fails before hydration attaches a handler, and Lovable's asset path isn't served on other hosts. Keep the full-fidelity mark for header/footer/phone icon and a stroke-thickened variant for the 16px tab icon, so the mark stays legible at tab size.
 - GA4 lives in src/lib/analytics.ts: page views are sent manually on each route change with send_page_view off (no duplicates); link clicks are classified by one document listener; events must never carry names, emails, phones or message text.
 - All outbound email goes through `sendEmail` in src/lib/email.ts, which posts to the Resend connector gateway; never call api.resend.com directly, so the linked connection stays the single source of credentials.
+
+- Keep shop browsing in a browser-safe catalog using shared product helpers and accessible dialogs; extend legacy product fields in the shop editor without overwriting values, so optional details remain editable.

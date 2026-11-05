@@ -9,7 +9,7 @@ import { siteContentQuery } from "@/lib/site-content";
 import { JsonEditor, type Json } from "@/components/admin/json-editor";
 import { projects } from "@/lib/projects";
 import { realProjectGroups } from "@/lib/real-projects";
-import { affiliatePicks, fixServices, shopProducts } from "@/lib/shop";
+import { affiliatePicks, fixServices, shopProducts, withShopProductFields } from "@/lib/shop";
 import { defaultServiceContent } from "@/components/services-offered";
 import {
   defaultAbout,
@@ -146,7 +146,10 @@ function navClass(on: boolean) {
 function SectionEditor({ contentKey, label, fallback }: { contentKey: string; label: string; fallback: unknown }) {
   const queryClient = useQueryClient();
   const { data: content } = useQuery(siteContentQuery);
-  const saved = (content?.[contentKey] ?? fallback) as Json;
+  const original = (content?.[contentKey] ?? fallback) as Json;
+  const saved = contentKey === "shop_products" && Array.isArray(original)
+    ? original.map((item) => item && typeof item === "object" && !Array.isArray(item) ? withShopProductFields(item) : item)
+    : original;
   const [draft, setDraft] = useState<Json>(saved);
   const [status, setStatus] = useState<"saved" | "error" | "reset" | "">("");
   const [busy, setBusy] = useState(false);

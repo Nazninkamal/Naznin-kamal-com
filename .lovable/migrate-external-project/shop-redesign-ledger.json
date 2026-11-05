@@ -1,0 +1,8 @@
+[
+  {"capability":"shop presentation and product browsing","source":"attached shop redesign ZIP","outcome":"applied only shop presentation and editor compatibility","status":"verified","next_action":"none"},
+  {"capability":"product prices and individual external checkout links","source":"existing project and content","outcome":"preserved; concrete price/link assertions and rendered new-tab checkout checks passed","status":"verified","next_action":"none"},
+  {"capability":"editable product records and optional fields","source":"existing Lovable Cloud site content","outcome":"no stored shop blocks initially; legacy fields extended without overwrites; authenticated edit/save/read/reset passed and temporary record removed","status":"verified","next_action":"none"},
+  {"capability":"auth, backend schema, uploaded file bytes, external providers, endpoints, callbacks, webhooks, schedules, secrets, analytics, SEO and unrelated routes","source":"existing project","outcome":"preserve without importing ZIP configuration","status":"preserved","next_action":"none; outside shop update scope"},
+  {"capability":"cutover and publication","source":"user instruction","outcome":"do not publish","status":"preserved","next_action":"show preview only"},
+  {"capability":"desktop/mobile layout and interactions","source":"shop","outcome":"desktop/tablet/mobile columns, search, filters, empty state, dialog scrolling, closing, keyboard focus, checkout links passed with no runtime errors; all 19 tests and automatic build passed","status":"verified","next_action":"none"}
+]

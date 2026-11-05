@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { ShopCatalog } from "@/components/shop-catalog";
 import { defaultPageTitles } from "@/lib/homepage-content";
 import { pageMeta } from "@/lib/site-content";
 import { BrandLogo } from "@/components/brand-logo";
@@ -5,15 +7,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Blocks,
   Check,
   Globe,
   Mail,
   Package,
   Server,
-  ShoppingBag,
   Stethoscope,
-  Store,
   Wrench,
 } from "lucide-react";
 import {
@@ -41,12 +40,6 @@ export const Route = createFileRoute("/shop")({
   },
   component: Shop,
 });
-
-const categoryIcon = {
-  "WordPress Theme": Store,
-  "WordPress Plugin": Blocks,
-  "Shopify Section": ShoppingBag,
-} as const;
 
 const affiliateIcon = {
   Domain: Globe,
@@ -81,108 +74,55 @@ function Shop() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="grid-bg relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl" />
-        <div className="mx-auto max-w-6xl px-6 py-20 text-center md:py-28">
-          <p className="font-mono text-sm text-primary">// shop</p>
-          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight md:text-5xl">
-            Themes, plugins & <span className="gradient-text">trusted tools</span>
+      <section className="grid-bg relative overflow-hidden border-b border-border/60">
+        <div className="relative mx-auto max-w-6xl px-6 py-10 md:py-12">
+          <p className="shop-eyebrow">THE NAZNIN KAMAL SHOP</p>
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
+            Themes, plugins &amp;
+            <br />
+            <span className="gradient-text">Shopify sections.</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Ready-made digital products built from real client work, fixed-price
-            help when something is already broken — plus the domain and hosting
-            services I recommend and use myself.
+          <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
+            WordPress themes, useful plugins, and Shopify sections. Find a starting point for your
+            website — or get help with the one you already have.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild className="h-auto">
+            <a
+              href="#products"
+              className="btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm"
+            >
+              Explore Products <ArrowUpRight className="size-4" />
+            </a>
+            </Button>
+            <Button asChild variant="outline" className="h-auto">
+            <a href="#services" className="shop-secondary">
+              Browse Services
+            </a>
+            </Button>
+          </div>
         </div>
       </section>
-
-      {/* Products */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex items-center gap-3">
-          <Package className="size-5 text-primary" />
-          <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
-            Digital products
-          </h2>
+      <ShopCatalog products={shopProducts} />
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <div className="shop-assistance">
+          <div>
+            <p className="shop-eyebrow">MAKE IT YOURS</p>
+            <h2 className="mt-3 font-display text-2xl font-bold">Need help setting things up?</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Tell me which product you’re considering and what you want to build. We can discuss
+              installation, styling, or a custom feature.
+            </p>
+          </div>
+          <Button asChild variant="outline" className="h-auto whitespace-normal">
+          <Link to="/" hash="contact" className="shop-secondary shrink-0">
+            Discuss your project <ArrowUpRight size={16} />
+          </Link>
+          </Button>
         </div>
-        <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-          Custom themes, plugins, and Shopify sections — built, tested, and
-          documented by me.
-        </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {shopProducts.map((p) => {
-            const Icon = categoryIcon[p.category];
-            return (
-              <article
-                key={p.slug}
-                className="card-glow card-hover flex flex-col rounded-2xl border border-border bg-card p-6"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-                    <Icon className="size-6" />
-                  </div>
-                  <span
-                    className={`rounded-full border px-3 py-1 font-mono text-xs ${
-                      p.status === "Available"
-                        ? "border-primary/40 bg-accent text-accent-foreground"
-                        : "border-border bg-secondary text-muted-foreground"
-                    }`}
-                  >
-                    {p.status}
-                  </span>
-                </div>
-                <p className="mt-4 font-mono text-xs text-primary">{p.category}</p>
-                <h3 className="mt-1 font-display text-xl font-bold">{p.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {p.description}
-                </p>
-                <ul className="mt-4 mb-6 space-y-2">
-                  {p.includes.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex items-center justify-between border-t border-border pt-6">
-                  <p className="font-display text-2xl font-bold">
-                    {p.price}
-                  </p>
-                  {p.status === "Available" ? (
-                    <a
-                      href={p.paymentUrl ?? requestMailto(p.name, p.price)}
-                      {...(p.paymentUrl
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className="btn-primary px-5 py-2.5 text-sm"
-                    >
-                      Buy now
-                    </a>
-                  ) : (
-                    <a
-                      href={requestMailto(p.name, p.price)}
-                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-semibold transition-all hover:border-primary/50"
-                    >
-                      Notify me
-                    </a>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        <p className="mt-6 text-sm text-muted-foreground">
-          Need something custom?{" "}
-          <Link to="/" hash="contact" className="text-primary hover:underline">
-            Tell me what you're building
-          </Link>{" "}
-          and I'll send you a quote.
-        </p>
       </section>
-
       {/* Fix & audit services */}
-      <section className="border-t border-border">
+      <section id="services" className="scroll-mt-8 border-t border-border">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="flex items-center gap-3">
             <Wrench className="size-5 text-primary" />
@@ -191,21 +131,20 @@ function Shop() {
             </h2>
           </div>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Already live and already broken? I repair email automations that
-            stopped firing, run a full check-up on WordPress sites, and write product descriptions
-            and upload WooCommerce listings — then tell you exactly what was
-            wrong or what I did.
+            Already live and already broken? I repair email automations that stopped firing, run a
+            full check-up on WordPress sites, and write product descriptions and upload WooCommerce
+            listings — then tell you exactly what was wrong or what I did.
           </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {fixServices.map((s) => {
               const Icon = fixIcon[s.category];
               return (
                 <article
                   key={s.slug}
-                  className="card-glow card-hover flex flex-col rounded-2xl border border-border bg-card p-6"
+                  className="card-glow card-hover flex flex-col rounded-lg border border-border bg-card p-6"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                    <div className="flex size-12 items-center justify-center rounded-lg bg-accent text-accent-foreground">
                       <Icon className="size-6" />
                     </div>
                     <span className="rounded-full border border-border bg-secondary px-3 py-1 font-mono text-xs text-muted-foreground">
@@ -231,15 +170,15 @@ function Shop() {
                   </ul>
                   <div className="mt-auto flex items-center justify-between border-t border-border pt-6">
                     <p className="font-display text-2xl font-bold">{s.price}</p>
+                    <Button asChild className="h-auto whitespace-normal">
                     <a
                       href={s.paymentUrl ?? requestMailto(s.name, s.price)}
-                      {...(s.paymentUrl
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
+                      {...(s.paymentUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="btn-primary px-5 py-2.5 text-sm"
                     >
                       {s.cta}
                     </a>
+                    </Button>
                   </div>
                 </article>
               );
@@ -265,9 +204,8 @@ function Shop() {
             </h2>
           </div>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-            Explore the official domain and hosting provider websites. If a
-            link is later replaced with an affiliate link, I may earn a
-            commission from qualifying purchases.
+            Explore the official domain and hosting provider websites. If a link is later replaced
+            with an affiliate link, I may earn a commission from qualifying purchases.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {affiliatePicks.map((a) => {
@@ -278,10 +216,10 @@ function Shop() {
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="card-glow card-hover group flex flex-col rounded-2xl border border-border bg-card p-6"
+                  className="card-glow card-hover group flex flex-col rounded-lg border border-border bg-card p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground transition-transform duration-300 group-hover:scale-110">
+                    <div className="flex size-11 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-transform duration-300 group-hover:scale-110">
                       <Icon className="size-5" />
                     </div>
                     {a.badge && (
@@ -304,18 +242,55 @@ function Shop() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-3xl px-6 py-16">
+        <p className="shop-eyebrow">BEFORE YOU BUY</p>
+        <h2 className="mt-3 font-display text-3xl font-bold">A few things to know.</h2>
+        <div className="mt-8 divide-y divide-border border-y border-border">
+          {[
+            [
+              "How do I buy a product?",
+              "Open View details and use Buy now to visit that product’s checkout. If checkout isn’t available, use Ask to purchase to send an email.",
+            ],
+            [
+              "Can I try a theme before buying?",
+              "Where a live demo is available, use Live demo to explore it in a new tab. Products without a demo are clearly marked.",
+            ],
+            [
+              "How will I receive my files?",
+              "Delivery depends on the product and checkout setup. Check the product details and checkout information, or contact me before paying. Instant delivery is not guaranteed unless explicitly stated.",
+            ],
+            [
+              "Are support, updates, and a license included?",
+              "These terms vary by product. Review the product details and ask about anything that is not listed before buying.",
+            ],
+            [
+              "Can you install or customize a theme?",
+              "Contact me with the product name and your requirements. I’ll confirm the scope and price before any work starts.",
+            ],
+          ].map(([question, answer]) => (
+            <details key={question} className="py-5">
+              <summary className="cursor-pointer pr-3 text-sm font-semibold marker:text-primary">
+                {question}
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       {/* CTA */}
       <section className="mx-auto max-w-3xl px-6 py-20 text-center">
         <h2 className="font-display text-3xl font-bold tracking-tight">
           Not sure what you <span className="gradient-text">need?</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          Tell me about your project and I'll recommend the right setup —
-          theme, hosting, and everything in between.
+          Tell me about your project and I'll recommend the right setup — theme, hosting, and
+          everything in between.
         </p>
+        <Button asChild className="mt-8 h-auto">
         <Link to="/" hash="contact" className="btn-primary mt-8 inline-flex px-7 py-3.5">
           Get in touch
         </Link>
+        </Button>
       </section>
 
       {/* Footer */}
